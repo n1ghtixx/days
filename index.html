@@ -6,25 +6,26 @@
   <title>n1ghtixx days</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #000000;
-      --surface: #0b0b0d;
-      --surface-2: #141418;
-      --border: rgba(255, 255, 255, 0.16);
-      --border-strong: rgba(255, 255, 255, 0.34);
+      --bg: #050507;
+      --surface: rgba(15, 16, 20, 0.92);
+      --surface-2: rgba(24, 26, 33, 0.96);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.28);
       --text: #ffffff;
-      --muted: #9e9ea6;
+      --muted: #9a9ca8;
       --accent: #d71921;
-      --accent-soft: rgba(215, 25, 33, 0.18);
+      --accent-soft: rgba(215, 25, 33, 0.16);
       --highlight: #ffffff;
-      --radius: 20px;
-      --dot-pattern: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      --dot-size: 16px 16px;
-      --font-nothing: 'DotGothic16', 'Space Mono', monospace;
-      --font-sans: 'Space Mono', 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+      --radius: 22px;
+      --dot-pattern: radial-gradient(circle at 15% 5%, rgba(255, 255, 255, 0.06), transparent 40%),
+                     radial-gradient(circle at 88% 12%, rgba(215, 25, 33, 0.08), transparent 42%),
+                     radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      --dot-size: auto, auto, 18px 18px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
     body[data-theme="classic"] {
@@ -59,14 +60,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* В режиме Nothing OS весь интерфейс и виджеты используют матричный шрифт Nothing */
-    body[data-theme="nothing"],
-    body[data-theme="nothing"] button,
-    body[data-theme="nothing"] input,
-    body[data-theme="nothing"] select {
-      font-family: var(--font-nothing);
-      letter-spacing: 0.03em;
-    }
+
 
     .wrap {
       max-width: 780px;
@@ -128,9 +122,7 @@
       margin-top: 3px;
     }
 
-    body[data-theme="nothing"] .brand-sub {
-      font-family: var(--font-nothing);
-    }
+    
 
     .top-actions {
       display: flex;
@@ -244,9 +236,7 @@
       color: var(--muted);
     }
 
-    body[data-theme="nothing"] .hero-top {
-      font-family: var(--font-nothing);
-    }
+    
 
     .hero-name {
       font-size: 1.3rem;
@@ -269,9 +259,7 @@
       font-family: var(--font-mono);
     }
 
-    body[data-theme="nothing"] .time-box {
-      font-family: var(--font-nothing);
-    }
+    
 
     .time-box strong {
       display: block;
@@ -528,23 +516,67 @@
       padding: 12px 13px;
     }
 
-    /* Режим для компьютера (принудительный на широких экранах) */
-    @media (min-width: 760px) {
-      body[data-layout="desktop"] .wrap {
-        max-width: 1040px;
-        padding: 24px 24px 48px;
+    .nothing-widget {
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .event-card:hover,
+    .season-mini:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transform: translateY(-2px);
+    }
+
+    /* Улучшенный десктопный вид */
+    @media (min-width: 820px) {
+      body[data-layout="desktop"] .wrap,
+      body[data-layout="auto"] .wrap {
+        max-width: 1120px;
+        padding: 28px 28px 56px;
       }
 
-      body[data-layout="desktop"] .seasons-grid {
-        grid-template-columns: repeat(4, 1fr);
+      body[data-layout="desktop"] .desktop-bento,
+      body[data-layout="auto"] .desktop-bento {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 16px;
       }
 
-      body[data-layout="desktop"] .countdown-grid {
-        grid-template-columns: repeat(4, 1fr);
+      body[data-layout="desktop"] .desktop-bento .hero-card,
+      body[data-layout="auto"] .desktop-bento .hero-card {
+        margin-bottom: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
       }
 
-      body[data-layout="desktop"] .events-list {
+      body[data-layout="desktop"] .desktop-right-col,
+      body[data-layout="auto"] .desktop-right-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      body[data-layout="desktop"] .seasons-grid,
+      body[data-layout="auto"] .seasons-grid {
         grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 0;
+        gap: 10px;
+      }
+
+      body[data-layout="desktop"] .controls-widget,
+      body[data-layout="auto"] .controls-widget {
+        margin-bottom: 0;
+      }
+
+      body[data-layout="desktop"] .events-list,
+      body[data-layout="auto"] .events-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
       }
     }
 
@@ -588,67 +620,73 @@
       </div>
     </header>
 
-    <!-- Виджет сезонных таймеров -->
-    <section class="seasons-grid" aria-label="Сезонные таймеры">
-      <button type="button" class="season-mini" data-season-target="spring-start" id="seasonSpring">
-        <span class="season-mini-name">до весны · 1 мар</span>
-        <strong class="season-mini-days" id="seasonSpringVal">0д</strong>
-      </button>
-      <button type="button" class="season-mini" data-season-target="summer-start" id="seasonSummer">
-        <span class="season-mini-name">до лета · 1 июн</span>
-        <strong class="season-mini-days" id="seasonSummerVal">0д</strong>
-      </button>
-      <button type="button" class="season-mini" data-season-target="autumn-start" id="seasonAutumn">
-        <span class="season-mini-name">до осени · 1 сен</span>
-        <strong class="season-mini-days" id="seasonAutumnVal">0д</strong>
-      </button>
-      <button type="button" class="season-mini" data-season-target="winter-start" id="seasonWinter">
-        <span class="season-mini-name">до зимы · 1 дек</span>
-        <strong class="season-mini-days" id="seasonWinterVal">0д</strong>
-      </button>
-    </section>
+    <div class="desktop-bento">
+      <!-- Главный виджет отсчёта -->
+      <section class="hero-card nothing-widget" aria-live="polite">
+        <div>
+          <div class="hero-top">
+            <span id="selectedEventDate">дата события</span>
+            <span id="selectedEventBadge">таймер</span>
+          </div>
+          <div class="hero-name" id="selectedEventTitle">день рождения создателя</div>
+        </div>
+        <div class="countdown-grid">
+          <div class="time-box">
+            <strong id="cdDays">0</strong>
+            <span>дней</span>
+          </div>
+          <div class="time-box">
+            <strong id="cdHours">00</strong>
+            <span>часов</span>
+          </div>
+          <div class="time-box">
+            <strong id="cdMinutes">00</strong>
+            <span>минут</span>
+          </div>
+          <div class="time-box">
+            <strong id="cdSeconds">00</strong>
+            <span>секунд</span>
+          </div>
+        </div>
+      </section>
 
-    <!-- Главный системный виджет отсчёта -->
-    <section class="hero-card nothing-widget" aria-live="polite">
-      <div class="hero-top">
-        <span id="selectedEventDate">дата события</span>
-        <span id="selectedEventBadge">таймер</span>
-      </div>
-      <div class="hero-name" id="selectedEventTitle">день рождения создателя</div>
-      <div class="countdown-grid">
-        <div class="time-box">
-          <strong id="cdDays">0</strong>
-          <span>дней</span>
-        </div>
-        <div class="time-box">
-          <strong id="cdHours">00</strong>
-          <span>часов</span>
-        </div>
-        <div class="time-box">
-          <strong id="cdMinutes">00</strong>
-          <span>минут</span>
-        </div>
-        <div class="time-box">
-          <strong id="cdSeconds">00</strong>
-          <span>секунд</span>
-        </div>
-      </div>
-    </section>
+      <div class="desktop-right-col">
+        <!-- Виджет сезонных таймеров -->
+        <section class="seasons-grid" aria-label="Сезонные таймеры">
+          <button type="button" class="season-mini" data-season-target="spring-start" id="seasonSpring">
+            <span class="season-mini-name">до весны · 1 мар</span>
+            <strong class="season-mini-days" id="seasonSpringVal">0д</strong>
+          </button>
+          <button type="button" class="season-mini" data-season-target="summer-start" id="seasonSummer">
+            <span class="season-mini-name">до лета · 1 июн</span>
+            <strong class="season-mini-days" id="seasonSummerVal">0д</strong>
+          </button>
+          <button type="button" class="season-mini" data-season-target="autumn-start" id="seasonAutumn">
+            <span class="season-mini-name">до осени · 1 сен</span>
+            <strong class="season-mini-days" id="seasonAutumnVal">0д</strong>
+          </button>
+          <button type="button" class="season-mini" data-season-target="winter-start" id="seasonWinter">
+            <span class="season-mini-name">до зимы · 1 дек</span>
+            <strong class="season-mini-days" id="seasonWinterVal">0д</strong>
+          </button>
+        </section>
 
-    <!-- Виджет фильтров и категорий -->
-    <section class="controls-widget nothing-widget">
-      <div class="controls-row">
-        <div class="chip-group" id="categoryChips">
-          <button type="button" class="chip-btn active" data-cat="all">все</button>
-          <button type="button" class="chip-btn" data-cat="праздник">праздники</button>
-          <button type="button" class="chip-btn" data-cat="сезон">сезоны</button>
-          <button type="button" class="chip-btn" data-cat="дата">памятные даты</button>
-          <button type="button" class="chip-btn" data-cat="моё">мои даты</button>
-        </div>
-        <button type="button" class="btn" id="jumpNearestBtn">ближайший</button>
+        <!-- Виджет фильтров и категорий -->
+        <section class="controls-widget nothing-widget">
+          <div class="controls-row">
+            <div class="chip-group" id="categoryChips">
+              <button type="button" class="chip-btn active" data-cat="all">все</button>
+              <button type="button" class="chip-btn" data-cat="праздник">праздники</button>
+              <button type="button" class="chip-btn" data-cat="сезон">сезоны</button>
+              <button type="button" class="chip-btn" data-cat="дата">памятные даты</button>
+              <button type="button" class="chip-btn" data-cat="моё">мои даты</button>
+            </div>
+            <button type="button" class="btn" id="jumpNearestBtn">ближайший</button>
+          </div>
+          <input type="text" class="search-input" id="searchInput" placeholder="поиск по праздникам и датам..." />
+        </section>
       </div>
-      <input type="text" class="search-input" id="searchInput" placeholder="поиск по праздникам и датам..." />
-    </section>
+    </div>
 
     <div class="section-head">
       <span id="eventsCountLabel">события</span>
@@ -894,7 +932,7 @@
 
       document.getElementById("modeSubtitle").textContent = isClassic
         ? `обычный стиль · ${getLayoutLabel(layoutMode)}`
-        : `nothing os · ${getLayoutLabel(layoutMode)}`;
+        : `ч/б дизайн · ${getLayoutLabel(layoutMode)}`;
 
       document.getElementById("toggleThemeBtn").textContent = isClassic ? "обычный" : "nothing os";
       document.getElementById("themeDesc").textContent = isClassic
