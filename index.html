@@ -10,27 +10,27 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #0e0e10;
-      --surface-2: #16161a;
-      --border: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.28);
+      --surface: #0b0b0d;
+      --surface-2: #141418;
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.34);
       --text: #ffffff;
-      --muted: #9a9aa2;
+      --muted: #9e9ea6;
       --accent: #d71921;
-      --accent-soft: rgba(215, 25, 33, 0.16);
+      --accent-soft: rgba(215, 25, 33, 0.18);
       --highlight: #ffffff;
-      --radius: 18px;
-      --dot-pattern: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+      --radius: 20px;
+      --dot-pattern: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
       --dot-size: 16px 16px;
-      --font-dot: 'DotGothic16', 'Space Mono', monospace;
+      --font-nothing: 'DotGothic16', 'Space Mono', monospace;
       --font-sans: 'Space Mono', 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
     }
 
     body[data-theme="classic"] {
       --bg: #070b14;
-      --surface: rgba(13, 21, 40, 0.9);
-      --surface-2: rgba(18, 29, 54, 0.95);
+      --surface: rgba(13, 21, 40, 0.92);
+      --surface-2: rgba(18, 29, 54, 0.96);
       --border: rgba(56, 189, 248, 0.24);
       --border-strong: rgba(56, 189, 248, 0.48);
       --text: #f1f5f9;
@@ -59,10 +59,41 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* В режиме Nothing OS весь интерфейс и виджеты используют матричный шрифт Nothing */
+    body[data-theme="nothing"],
+    body[data-theme="nothing"] button,
+    body[data-theme="nothing"] input,
+    body[data-theme="nothing"] select {
+      font-family: var(--font-nothing);
+      letter-spacing: 0.03em;
+    }
+
     .wrap {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 44px;
+    }
+
+    /* Системные виджеты и окна Nothing OS */
+    .nothing-widget {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    body[data-theme="nothing"] .nothing-widget::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 10px 0 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
     }
 
     .topbar {
@@ -70,28 +101,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand-title {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
       display: inline-block;
     }
 
@@ -99,7 +125,17 @@
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    body[data-theme="nothing"] .brand-sub {
+      font-family: var(--font-nothing);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -112,7 +148,7 @@
       background: var(--surface-2);
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .btn:hover {
@@ -123,18 +159,77 @@
       transform: scale(0.97);
     }
 
+    .btn.active,
     .btn-accent {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--text);
     }
 
-    .hero-card {
-      background: var(--surface);
+    /* Виджет-панель сезонов и быстрых таймеров */
+    .controls-widget {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px;
-      margin-bottom: 16px;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Главный виджет таймера */
+    .hero-card {
+      margin-bottom: 14px;
     }
 
     .hero-top {
@@ -142,22 +237,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      padding-right: 28px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--muted);
     }
 
-    body[data-theme="nothing"] .brand-title,
-    body[data-theme="nothing"] .hero-name,
-    body[data-theme="nothing"] .time-box strong,
-    body[data-theme="nothing"] .event-days strong {
-      font-family: var(--font-dot);
-      letter-spacing: 0.04em;
+    body[data-theme="nothing"] .hero-top {
+      font-family: var(--font-nothing);
     }
 
     .hero-name {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 12px;
     }
@@ -177,25 +269,71 @@
       font-family: var(--font-mono);
     }
 
+    body[data-theme="nothing"] .time-box {
+      font-family: var(--font-nothing);
+    }
+
     .time-box strong {
       display: block;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .time-box span {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--muted);
+    }
+
+    /* Мини-виджеты сезонных таймеров */
+    .seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .season-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 10px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .season-mini:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .season-mini.active {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .season-mini-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .season-mini-days {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 3px;
+      display: block;
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -203,7 +341,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .event-card {
@@ -229,7 +367,7 @@
 
     .event-card.birthday-highlight {
       border-color: var(--highlight);
-      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     }
 
     .event-title {
@@ -242,8 +380,7 @@
     }
 
     .tag-pill {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
@@ -258,35 +395,34 @@
     }
 
     .event-date {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 3px;
     }
 
     .event-days {
       text-align: right;
-      font-family: var(--font-mono);
-      min-width: 78px;
+      min-width: 84px;
     }
 
     .event-days strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--text);
     }
 
     .event-days span {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
+    /* Модальные окна в стиле Nothing OS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 30;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -299,11 +435,9 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 20px 18px;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-header {
@@ -311,7 +445,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      font-family: var(--font-mono);
+      padding-right: 26px;
     }
 
     .modal-header h2 {
@@ -323,7 +457,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -332,23 +466,28 @@
 
     .setting-label strong {
       display: block;
-      font-family: var(--font-mono);
       font-size: 0.84rem;
     }
 
     .setting-label span {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     footer {
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      padding-top: 8px;
+      padding-top: 6px;
     }
 
     footer a {
@@ -357,8 +496,77 @@
       border-bottom: 1px solid var(--border-strong);
     }
 
+    /* Режим для телефона (принудительный или адаптивный) */
+    body[data-layout="mobile"] .wrap {
+      max-width: 440px;
+      padding: 14px 12px 36px;
+    }
+
+    body[data-layout="mobile"] .topbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    body[data-layout="mobile"] .top-actions {
+      width: 100%;
+    }
+
+    body[data-layout="mobile"] .top-actions .btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    body[data-layout="mobile"] .seasons-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    body[data-layout="mobile"] .countdown-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    body[data-layout="mobile"] .event-card {
+      padding: 12px 13px;
+    }
+
+    /* Режим для компьютера (принудительный на широких экранах) */
+    @media (min-width: 760px) {
+      body[data-layout="desktop"] .wrap {
+        max-width: 1040px;
+        padding: 24px 24px 48px;
+      }
+
+      body[data-layout="desktop"] .seasons-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      body[data-layout="desktop"] .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      body[data-layout="desktop"] .events-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      body[data-layout="auto"] .seasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body[data-layout="auto"] .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body[data-layout="auto"] .top-actions {
+        width: 100%;
+      }
+      body[data-layout="auto"] .top-actions .btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
     @media (max-width: 460px) {
-      .countdown-grid {
+      body[data-layout="auto"] .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -366,21 +574,45 @@
 </head>
 <body data-theme="nothing">
   <div class="wrap">
-    <header class="topbar">
+    <header class="topbar nothing-widget">
       <div>
         <div class="brand-title">
           <span class="status-dot"></span>
           <span>n1ghtixx days</span>
         </div>
-        <div class="brand-sub" id="modeSubtitle">nothing os · монохром</div>
+        <div class="brand-sub" id="modeSubtitle">nothing os · виджеты и шрифт nothing</div>
       </div>
-      <button type="button" class="btn" id="openSettingsBtn">настройки</button>
+      <div class="top-actions">
+        <button type="button" class="btn btn-accent" id="openAddEventBtn">+ дата</button>
+        <button type="button" class="btn" id="openSettingsBtn">настройки</button>
+      </div>
     </header>
 
-    <section class="hero-card" aria-live="polite">
+    <!-- Виджет сезонных таймеров -->
+    <section class="seasons-grid" aria-label="Сезонные таймеры">
+      <button type="button" class="season-mini" data-season-target="spring-start" id="seasonSpring">
+        <span class="season-mini-name">до весны · 1 мар</span>
+        <strong class="season-mini-days" id="seasonSpringVal">0д</strong>
+      </button>
+      <button type="button" class="season-mini" data-season-target="summer-start" id="seasonSummer">
+        <span class="season-mini-name">до лета · 1 июн</span>
+        <strong class="season-mini-days" id="seasonSummerVal">0д</strong>
+      </button>
+      <button type="button" class="season-mini" data-season-target="autumn-start" id="seasonAutumn">
+        <span class="season-mini-name">до осени · 1 сен</span>
+        <strong class="season-mini-days" id="seasonAutumnVal">0д</strong>
+      </button>
+      <button type="button" class="season-mini" data-season-target="winter-start" id="seasonWinter">
+        <span class="season-mini-name">до зимы · 1 дек</span>
+        <strong class="season-mini-days" id="seasonWinterVal">0д</strong>
+      </button>
+    </section>
+
+    <!-- Главный системный виджет отсчёта -->
+    <section class="hero-card nothing-widget" aria-live="polite">
       <div class="hero-top">
         <span id="selectedEventDate">дата события</span>
-        <span id="selectedEventBadge">отсчёт</span>
+        <span id="selectedEventBadge">таймер</span>
       </div>
       <div class="hero-name" id="selectedEventTitle">день рождения создателя</div>
       <div class="countdown-grid">
@@ -403,8 +635,23 @@
       </div>
     </section>
 
+    <!-- Виджет фильтров и категорий -->
+    <section class="controls-widget nothing-widget">
+      <div class="controls-row">
+        <div class="chip-group" id="categoryChips">
+          <button type="button" class="chip-btn active" data-cat="all">все</button>
+          <button type="button" class="chip-btn" data-cat="праздник">праздники</button>
+          <button type="button" class="chip-btn" data-cat="сезон">сезоны</button>
+          <button type="button" class="chip-btn" data-cat="дата">памятные даты</button>
+          <button type="button" class="chip-btn" data-cat="моё">мои даты</button>
+        </div>
+        <button type="button" class="btn" id="jumpNearestBtn">ближайший</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="поиск по праздникам и датам..." />
+    </section>
+
     <div class="section-head">
-      <span>события и даты</span>
+      <span id="eventsCountLabel">события</span>
       <span>нажми на карточку для фокуса</span>
     </div>
 
@@ -415,12 +662,51 @@
     </footer>
   </div>
 
-  <!-- Модальное окно настроек -->
+  <!-- Окно добавления своей даты в стиле Nothing OS -->
+  <div class="modal-backdrop hidden" id="addEventModal">
+    <div class="modal-panel nothing-widget" role="dialog" aria-modal="true" aria-labelledby="addEventTitle">
+      <div class="modal-header">
+        <h2 id="addEventTitle">новая дата</h2>
+        <button type="button" class="btn" id="closeAddEventBtn">закрыть</button>
+      </div>
+      <div class="form-stack">
+        <input type="text" class="search-input" id="newEventName" placeholder="название (например: релиз или поездка)" maxlength="48" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <select class="search-input" id="newEventMonth">
+            <option value="1">январь</option>
+            <option value="2">февраль</option>
+            <option value="3">март</option>
+            <option value="4">апрель</option>
+            <option value="5">май</option>
+            <option value="6">июнь</option>
+            <option value="7">июль</option>
+            <option value="8">август</option>
+            <option value="9">сентябрь</option>
+            <option value="10">октябрь</option>
+            <option value="11" selected>ноябрь</option>
+            <option value="12">декабрь</option>
+          </select>
+          <input type="number" class="search-input" id="newEventDay" min="1" max="31" value="11" placeholder="день" />
+        </div>
+        <button type="button" class="btn btn-accent" style="margin-top: 6px; padding: 11px;" id="createEventBtn">добавить таймер</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно настроек в стиле Nothing OS -->
   <div class="modal-backdrop hidden" id="settingsModal">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-panel nothing-widget" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-header">
         <h2 id="settingsTitle">настройки · days</h2>
         <button type="button" class="btn" id="closeSettingsBtn">закрыть</button>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-label">
+          <strong>версия устройства</strong>
+          <span id="layoutDesc">авто · подстраивается под экран</span>
+        </div>
+        <button type="button" class="btn btn-accent" id="cycleLayoutBtn">авто</button>
       </div>
 
       <div class="setting-item">
@@ -439,16 +725,29 @@
         <button type="button" class="btn" id="toggleBdayBtn">вкл</button>
       </div>
 
-      <button type="button" class="btn btn-accent" style="width: 100%; padding: 11px;" id="saveSettingsBtn">готово</button>
+      <div class="setting-item">
+        <div class="setting-label">
+          <strong>виджеты сезонов</strong>
+          <span>быстрые таймеры до весны, лета, осени и зимы</span>
+        </div>
+        <button type="button" class="btn" id="toggleSeasonsBtn">вкл</button>
+      </div>
+
+      <button type="button" class="btn btn-accent" style="width: 100%; padding: 11px; margin-top: 4px;" id="saveSettingsBtn">готово</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "n1ghtixx_days_settings_v1";
+    const STORAGE_KEY = "n1ghtixx_days_settings_v2";
+    const CUSTOM_EVENTS_KEY = "n1ghtixx_days_custom_v1";
 
     const DEFAULT_SETTINGS = {
       theme: "nothing", // "nothing" | "classic"
+      layoutMode: "auto", // "auto" | "desktop" | "mobile"
       highlightBirthday: true,
+      showSeasons: true,
+      category: "all",
+      search: "",
       selectedId: "creator-birthday"
     };
 
@@ -468,7 +767,28 @@
       } catch (_) {}
     }
 
+    function loadCustomEvents() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_EVENTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomEvents(list) {
+      try {
+        localStorage.setItem(CUSTOM_EVENTS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    const MONTH_NAMES = [
+      "января", "февраля", "марта", "апреля", "мая", "июня",
+      "июля", "августа", "сентября", "октября", "ноября", "декабря"
+    ];
+
     let settings = loadSettings();
+    let customEvents = loadCustomEvents();
 
     function nextOccurrence(month, day) {
       const now = new Date();
@@ -479,63 +799,111 @@
       return target;
     }
 
-    function getEvents() {
-      const raw = [
-        { id: "new-year", title: "новый год", month: 1, day: 1, dateLabel: "1 января", tag: "праздник" },
-        { id: "christmas-orth", title: "рождество христово", month: 1, day: 7, dateLabel: "7 января", tag: "праздник" },
-        { id: "old-new-year", title: "старый новый год", month: 1, day: 14, dateLabel: "14 января", tag: "дата" },
-        { id: "students-day", title: "день студента", month: 1, day: 25, dateLabel: "25 января", tag: "праздник" },
-        { id: "valentines", title: "день всех влюблённых", month: 2, day: 14, dateLabel: "14 февраля", tag: "дата" },
-        { id: "defender-day", title: "день защитника отечества", month: 2, day: 23, dateLabel: "23 февраля", tag: "праздник" },
-        { id: "spring-start", title: "начало весны", month: 3, day: 1, dateLabel: "1 марта", tag: "сезон" },
-        { id: "womens-day", title: "международный женский день", month: 3, day: 8, dateLabel: "8 марта", tag: "праздник" },
-        { id: "cosmonautics", title: "день космонавтики", month: 4, day: 12, dateLabel: "12 апреля", tag: "дата" },
-        { id: "spring-labor", title: "праздник весны и труда", month: 5, day: 1, dateLabel: "1 мая", tag: "праздник" },
-        { id: "victory-day", title: "день победы", month: 5, day: 9, dateLabel: "9 мая", tag: "праздник" },
-        { id: "summer-start", title: "начало лета", month: 6, day: 1, dateLabel: "1 июня", tag: "сезон" },
-        { id: "russia-day", title: "день россии", month: 6, day: 12, dateLabel: "12 июня", tag: "праздник" },
-        { id: "knowledge-day", title: "день знаний", month: 9, day: 1, dateLabel: "1 сентября", tag: "дата" },
-        { id: "autumn-start", title: "начало осени", month: 9, day: 1, dateLabel: "1 сентября", tag: "сезон" },
-        { id: "teachers-day", title: "день учителя", month: 10, day: 5, dateLabel: "5 октября", tag: "праздник" },
-        { id: "unity-day", title: "день народного единства", month: 11, day: 4, dateLabel: "4 ноября", tag: "праздник" },
+    function getBaseHolidays() {
+      return [
+        { id: "new-year", title: "новый год", month: 1, day: 1, tag: "праздник" },
+        { id: "christmas-orth", title: "рождество христово", month: 1, day: 7, tag: "праздник" },
+        { id: "old-new-year", title: "старый новый год", month: 1, day: 14, tag: "дата" },
+        { id: "students-day", title: "день студента (татьянин день)", month: 1, day: 25, tag: "праздник" },
+        { id: "valentines", title: "день всех влюблённых", month: 2, day: 14, tag: "дата" },
+        { id: "defender-day", title: "день защитника отечества", month: 2, day: 23, tag: "праздник" },
+        { id: "spring-start", title: "начало весны", month: 3, day: 1, tag: "сезон" },
+        { id: "womens-day", title: "международный женский день", month: 3, day: 8, tag: "праздник" },
+        { id: "humor-day", title: "день смеха", month: 4, day: 1, tag: "дата" },
+        { id: "cosmonautics", title: "день космонавтики", month: 4, day: 12, tag: "дата" },
+        { id: "spring-labor", title: "праздник весны и труда", month: 5, day: 1, tag: "праздник" },
+        { id: "victory-day", title: "день победы", month: 5, day: 9, tag: "праздник" },
+        { id: "childrens-day", title: "день защиты детей", month: 6, day: 1, tag: "дата" },
+        { id: "summer-start", title: "начало лета", month: 6, day: 1, tag: "сезон" },
+        { id: "russia-day", title: "день россии", month: 6, day: 12, tag: "праздник" },
+        { id: "youth-day", title: "день молодёжи", month: 6, day: 27, tag: "праздник" },
+        { id: "family-love-day", title: "день семьи, любви и верности", month: 7, day: 8, tag: "праздник" },
+        { id: "navy-day", title: "день военно-морского флота", month: 7, day: 26, tag: "праздник" },
+        { id: "flag-day", title: "день государственного флага рф", month: 8, day: 22, tag: "дата" },
+        { id: "cinema-day", title: "день российского кино", month: 8, day: 27, tag: "дата" },
+        { id: "knowledge-day", title: "день знаний", month: 9, day: 1, tag: "дата" },
+        { id: "autumn-start", title: "начало осени", month: 9, day: 1, tag: "сезон" },
+        { id: "programmer-day", title: "день программиста", month: 9, day: 13, tag: "дата" },
+        { id: "teachers-day", title: "день учителя", month: 10, day: 5, tag: "праздник" },
+        { id: "unity-day", title: "день народного единства", month: 11, day: 4, tag: "праздник" },
         {
           id: "creator-birthday",
           title: "день рождения создателя",
           month: 11,
           day: 11,
-          dateLabel: "11 ноября",
           tag: "11 ноя",
           isBirthday: true
         },
-        { id: "winter-start", title: "начало зимы", month: 12, day: 1, dateLabel: "1 декабря", tag: "сезон" },
-        { id: "constitution-day", title: "день конституции рф", month: 12, day: 12, dateLabel: "12 декабря", tag: "дата" },
-        { id: "new-year-eve", title: "канун нового года", month: 12, day: 31, dateLabel: "31 декабря", tag: "дата" }
+        { id: "mothers-day", title: "день матери", month: 11, day: 29, tag: "праздник" },
+        { id: "winter-start", title: "начало зимы", month: 12, day: 1, tag: "сезон" },
+        { id: "constitution-day", title: "день конституции рф", month: 12, day: 12, tag: "дата" },
+        { id: "new-year-eve", title: "канун нового года", month: 12, day: 31, tag: "дата" }
       ];
+    }
 
-      return raw
+    function getAllEvents() {
+      const customMapped = customEvents.map((c) => ({
+        id: c.id,
+        title: c.title,
+        month: c.month,
+        day: c.day,
+        tag: "моё",
+        isCustom: true
+      }));
+
+      return [...getBaseHolidays(), ...customMapped]
         .map((item) => ({
           ...item,
+          dateLabel: `${item.day} ${MONTH_NAMES[item.month - 1]}`,
           target: nextOccurrence(item.month, item.day),
           isBirthday: Boolean(item.isBirthday)
         }))
         .sort((a, b) => a.target.getTime() - b.target.getTime());
     }
 
+    function getLayoutLabel(mode) {
+      if (mode === "desktop") return "пк";
+      if (mode === "mobile") return "телефон";
+      return "авто";
+    }
+
+    function getLayoutDesc(mode) {
+      if (mode === "desktop") return "версия для компьютера · широкая сетка";
+      if (mode === "mobile") return "версия для телефона · компактный виджет";
+      return "авто · подстраивается под устройство";
+    }
+
     function applyTheme() {
       const isClassic = settings.theme === "classic";
-      document.body.setAttribute("data-theme", isClassic ? "classic" : "nothing");
-      document.getElementById("modeSubtitle").textContent = isClassic
-        ? "обычный стиль · сапфир и акцент"
-        : "nothing os · монохром и точки";
+      const layoutMode = ["auto", "desktop", "mobile"].includes(settings.layoutMode)
+        ? settings.layoutMode
+        : "auto";
+      settings.layoutMode = layoutMode;
 
-      const toggleThemeBtn = document.getElementById("toggleThemeBtn");
-      toggleThemeBtn.textContent = isClassic ? "обычный" : "nothing os";
+      document.body.setAttribute("data-theme", isClassic ? "classic" : "nothing");
+      document.body.setAttribute("data-layout", layoutMode);
+
+      const layoutBtn = document.getElementById("cycleLayoutBtn");
+      if (layoutBtn) {
+        layoutBtn.textContent = getLayoutLabel(layoutMode);
+      }
+      const layoutDescEl = document.getElementById("layoutDesc");
+      if (layoutDescEl) {
+        layoutDescEl.textContent = getLayoutDesc(layoutMode);
+      }
+
+      document.getElementById("modeSubtitle").textContent = isClassic
+        ? `обычный стиль · ${getLayoutLabel(layoutMode)}`
+        : `nothing os · ${getLayoutLabel(layoutMode)}`;
+
+      document.getElementById("toggleThemeBtn").textContent = isClassic ? "обычный" : "nothing os";
       document.getElementById("themeDesc").textContent = isClassic
         ? "сейчас включён обычный стиль"
         : "сейчас включён стиль nothing os (ч/б)";
 
-      const toggleBdayBtn = document.getElementById("toggleBdayBtn");
-      toggleBdayBtn.textContent = settings.highlightBirthday ? "вкл" : "выкл";
+      document.getElementById("toggleBdayBtn").textContent = settings.highlightBirthday ? "вкл" : "выкл";
+      document.getElementById("toggleSeasonsBtn").textContent = settings.showSeasons ? "вкл" : "выкл";
+      document.querySelector(".seasons-grid").style.display = settings.showSeasons ? "grid" : "none";
     }
 
     function formatDiffParts(targetDate) {
@@ -552,9 +920,29 @@
       return String(n).padStart(2, "0");
     }
 
+    function renderSeasonWidgets(allEvents, activeId) {
+      const mapping = [
+        { id: "spring-start", valEl: "seasonSpringVal", btnEl: "seasonSpring" },
+        { id: "summer-start", valEl: "seasonSummerVal", btnEl: "seasonSummer" },
+        { id: "autumn-start", valEl: "seasonAutumnVal", btnEl: "seasonAutumn" },
+        { id: "winter-start", valEl: "seasonWinterVal", btnEl: "seasonWinter" }
+      ];
+
+      mapping.forEach((m) => {
+        const ev = allEvents.find((item) => item.id === m.id);
+        const btn = document.getElementById(m.btnEl);
+        const val = document.getElementById(m.valEl);
+        if (ev) {
+          const p = formatDiffParts(ev.target);
+          val.textContent = `${p.days}д`;
+        }
+        btn.classList.toggle("active", activeId === m.id);
+      });
+    }
+
     function renderAll() {
-      const events = getEvents();
-      let activeEvent = events.find((e) => e.id === settings.selectedId) || events[0];
+      const allEvents = getAllEvents();
+      let activeEvent = allEvents.find((e) => e.id === settings.selectedId) || allEvents[0];
       settings.selectedId = activeEvent.id;
 
       const parts = formatDiffParts(activeEvent.target);
@@ -568,10 +956,26 @@
       document.getElementById("cdMinutes").textContent = pad2(parts.minutes);
       document.getElementById("cdSeconds").textContent = pad2(parts.seconds);
 
+      renderSeasonWidgets(allEvents, activeEvent.id);
+
+      const q = (settings.search || "").trim().toLowerCase();
+      const filtered = allEvents.filter((ev) => {
+        const catOk = settings.category === "all" || ev.tag === settings.category;
+        const searchOk = !q || ev.title.toLowerCase().includes(q) || ev.dateLabel.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      document.getElementById("eventsCountLabel").textContent = `события (${filtered.length})`;
+
       const listEl = document.getElementById("eventsList");
       listEl.innerHTML = "";
 
-      events.forEach((ev) => {
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="event-card"><div><div class="event-title">ничего не найдено</div><div class="event-date">измени фильтр или запрос</div></div></div>';
+        return;
+      }
+
+      filtered.forEach((ev) => {
         const p = formatDiffParts(ev.target);
         const card = document.createElement("div");
         const isSelected = ev.id === activeEvent.id;
@@ -586,7 +990,7 @@
           <div>
             <div class="event-title">
               <span>${ev.title}</span>
-              ${isBdayMarked ? '<span class="tag-pill tag-bday">день рождения · 11 ноя</span>' : ""}
+              ${isBdayMarked ? '<span class="tag-pill tag-bday">день рождения · 11 ноя</span>' : `<span class="tag-pill">${ev.tag}</span>`}
             </div>
             <div class="event-date">${ev.dateLabel}</div>
           </div>
@@ -606,7 +1010,79 @@
       });
     }
 
-    // Настройки
+    // Клики по виджетам сезонов
+    document.querySelectorAll(".season-mini").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-season-target");
+        if (targetId) {
+          settings.selectedId = targetId;
+          saveSettings();
+          renderAll();
+        }
+      });
+    });
+
+    // Фильтры категорий и поиск
+    document.querySelectorAll("#categoryChips .chip-btn").forEach((chip) => {
+      chip.classList.toggle("active", chip.getAttribute("data-cat") === settings.category);
+      chip.addEventListener("click", () => {
+        settings.category = chip.getAttribute("data-cat") || "all";
+        document.querySelectorAll("#categoryChips .chip-btn").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        saveSettings();
+        renderAll();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.value = settings.search || "";
+    searchInput.addEventListener("input", () => {
+      settings.search = searchInput.value;
+      saveSettings();
+      renderAll();
+    });
+
+    document.getElementById("jumpNearestBtn").addEventListener("click", () => {
+      const all = getAllEvents();
+      if (all.length > 0) {
+        settings.selectedId = all[0].id;
+        saveSettings();
+        renderAll();
+      }
+    });
+
+    // Модальное окно добавления своей даты
+    const addEventModal = document.getElementById("addEventModal");
+    document.getElementById("openAddEventBtn").addEventListener("click", () => {
+      addEventModal.classList.remove("hidden");
+    });
+    document.getElementById("closeAddEventBtn").addEventListener("click", () => {
+      addEventModal.classList.add("hidden");
+    });
+    document.getElementById("createEventBtn").addEventListener("click", () => {
+      const title = document.getElementById("newEventName").value.trim();
+      const month = Number(document.getElementById("newEventMonth").value);
+      const day = Math.min(31, Math.max(1, Number(document.getElementById("newEventDay").value) || 1));
+      if (!title) return;
+
+      const newItem = {
+        id: "custom-" + Date.now(),
+        title,
+        month,
+        day
+      };
+      customEvents.push(newItem);
+      saveCustomEvents(customEvents);
+      settings.selectedId = newItem.id;
+      saveSettings();
+
+      document.getElementById("newEventName").value = "";
+      addEventModal.classList.add("hidden");
+      renderAll();
+    });
+
+    // Модальное окно настроек
     const settingsModal = document.getElementById("settingsModal");
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
       applyTheme();
@@ -622,6 +1098,15 @@
       settingsModal.classList.add("hidden");
     });
 
+    document.getElementById("cycleLayoutBtn").addEventListener("click", () => {
+      const order = ["auto", "desktop", "mobile"];
+      const idx = order.indexOf(settings.layoutMode);
+      settings.layoutMode = order[(idx + 1) % order.length];
+      saveSettings();
+      applyTheme();
+      renderAll();
+    });
+
     document.getElementById("toggleThemeBtn").addEventListener("click", () => {
       settings.theme = settings.theme === "nothing" ? "classic" : "nothing";
       saveSettings();
@@ -631,6 +1116,13 @@
 
     document.getElementById("toggleBdayBtn").addEventListener("click", () => {
       settings.highlightBirthday = !settings.highlightBirthday;
+      saveSettings();
+      applyTheme();
+      renderAll();
+    });
+
+    document.getElementById("toggleSeasonsBtn").addEventListener("click", () => {
+      settings.showSeasons = !settings.showSeasons;
       saveSettings();
       applyTheme();
       renderAll();
