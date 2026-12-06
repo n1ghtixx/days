@@ -6,7 +6,7 @@
   <title>n1ghtixx days</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #000000;
@@ -22,8 +22,9 @@
       --radius: 18px;
       --dot-pattern: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
       --dot-size: 16px 16px;
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-dot: 'DotGothic16', 'Space Mono', monospace;
+      --font-sans: 'Space Mono', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
     }
 
     body[data-theme="classic"] {
@@ -145,6 +146,14 @@
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--muted);
+    }
+
+    body[data-theme="nothing"] .brand-title,
+    body[data-theme="nothing"] .hero-name,
+    body[data-theme="nothing"] .time-box strong,
+    body[data-theme="nothing"] .event-days strong {
+      font-family: var(--font-dot);
+      letter-spacing: 0.04em;
     }
 
     .hero-name {
@@ -471,36 +480,45 @@
     }
 
     function getEvents() {
-      return [
+      const raw = [
+        { id: "new-year", title: "новый год", month: 1, day: 1, dateLabel: "1 января", tag: "праздник" },
+        { id: "christmas-orth", title: "рождество христово", month: 1, day: 7, dateLabel: "7 января", tag: "праздник" },
+        { id: "old-new-year", title: "старый новый год", month: 1, day: 14, dateLabel: "14 января", tag: "дата" },
+        { id: "students-day", title: "день студента", month: 1, day: 25, dateLabel: "25 января", tag: "праздник" },
+        { id: "valentines", title: "день всех влюблённых", month: 2, day: 14, dateLabel: "14 февраля", tag: "дата" },
+        { id: "defender-day", title: "день защитника отечества", month: 2, day: 23, dateLabel: "23 февраля", tag: "праздник" },
+        { id: "spring-start", title: "начало весны", month: 3, day: 1, dateLabel: "1 марта", tag: "сезон" },
+        { id: "womens-day", title: "международный женский день", month: 3, day: 8, dateLabel: "8 марта", tag: "праздник" },
+        { id: "cosmonautics", title: "день космонавтики", month: 4, day: 12, dateLabel: "12 апреля", tag: "дата" },
+        { id: "spring-labor", title: "праздник весны и труда", month: 5, day: 1, dateLabel: "1 мая", tag: "праздник" },
+        { id: "victory-day", title: "день победы", month: 5, day: 9, dateLabel: "9 мая", tag: "праздник" },
+        { id: "summer-start", title: "начало лета", month: 6, day: 1, dateLabel: "1 июня", tag: "сезон" },
+        { id: "russia-day", title: "день россии", month: 6, day: 12, dateLabel: "12 июня", tag: "праздник" },
+        { id: "knowledge-day", title: "день знаний", month: 9, day: 1, dateLabel: "1 сентября", tag: "дата" },
+        { id: "autumn-start", title: "начало осени", month: 9, day: 1, dateLabel: "1 сентября", tag: "сезон" },
+        { id: "teachers-day", title: "день учителя", month: 10, day: 5, dateLabel: "5 октября", tag: "праздник" },
+        { id: "unity-day", title: "день народного единства", month: 11, day: 4, dateLabel: "4 ноября", tag: "праздник" },
         {
           id: "creator-birthday",
           title: "день рождения создателя",
+          month: 11,
+          day: 11,
           dateLabel: "11 ноября",
-          target: nextOccurrence(11, 11),
+          tag: "11 ноя",
           isBirthday: true
         },
-        {
-          id: "new-year",
-          title: "новый год",
-          dateLabel: "1 января",
-          target: nextOccurrence(1, 1),
-          isBirthday: false
-        },
-        {
-          id: "spring-start",
-          title: "начало весны",
-          dateLabel: "1 марта",
-          target: nextOccurrence(3, 1),
-          isBirthday: false
-        },
-        {
-          id: "summer-start",
-          title: "начало лета",
-          dateLabel: "1 июня",
-          target: nextOccurrence(6, 1),
-          isBirthday: false
-        }
+        { id: "winter-start", title: "начало зимы", month: 12, day: 1, dateLabel: "1 декабря", tag: "сезон" },
+        { id: "constitution-day", title: "день конституции рф", month: 12, day: 12, dateLabel: "12 декабря", tag: "дата" },
+        { id: "new-year-eve", title: "канун нового года", month: 12, day: 31, dateLabel: "31 декабря", tag: "дата" }
       ];
+
+      return raw
+        .map((item) => ({
+          ...item,
+          target: nextOccurrence(item.month, item.day),
+          isBirthday: Boolean(item.isBirthday)
+        }))
+        .sort((a, b) => a.target.getTime() - b.target.getTime());
     }
 
     function applyTheme() {
